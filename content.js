@@ -32,7 +32,7 @@ const CONTENT = {
   // ---------- projects ----------
   // Rows scroll normally for now; flip to true to make them loop endlessly
   // once there are enough projects per group (looks odd with only 2-3 cards).
-  carouselLoop: false,
+  carouselLoop: true,
   // Each group's accent colors the thumbnails of every card in it.
   projectGroups: [
     { id: "gpu", title: "GPU &amp; Rendering", accent: "#76b900" },
@@ -41,6 +41,22 @@ const CONTENT = {
     { id: "research", title: "Research", accent: "#8e44ad" },
   ],
   projects: [
+    {
+      group: "gpu",
+      context: "CIS 5650 Final Project · Fall 2026",
+      title: "WebGPU Biome Simulator",
+      desc: `A terrain that erodes under rain and snowmelt as the seasons turn,
+             with four flower species competing on it, in a browser tab. Team
+             of three; I built the erosion sim, the weather and cloud shadows,
+             and the performance timings.`,
+      tags: ["WebGPU", "WGSL", "TypeScript", "Simulation"],
+      links: [
+        { label: "Live demo", url: "https://webgpu-eco.github.io/webgpu-biome-sim/" },
+        { label: "GitHub", url: "https://github.com/webgpu-eco/webgpu-biome-sim" },
+      ],
+      media: "media/projects/biome-sim.mp4",
+      poster: "media/projects/biome-sim-poster.jpg",
+    },
     {
       group: "gpu",
       context: "CIS 5650 · GPU Programming · Fall 2026",
@@ -102,6 +118,19 @@ const CONTENT = {
              interop. Extending toward lighting and model loading.`,
       tags: ["Metal", "C++", "Objective-C"],
       links: [{ label: "GitHub", url: "https://github.com/annaaaddddd/metalRenderer" }],
+    },
+    {
+      group: "proc",
+      context: "CIS 5660 Final Project · Fall 2026",
+      title: "Ruin Reclamation",
+      desc: `A procedural aging tool for Houdini: stone ruin weathers, 
+             drops its bricks through a rigid-body sim, and gets overgrown,
+             all driven by age. Two-person team; I built the structure side,
+             weathering and collapse.`,
+      tags: ["Houdini", "HDA", "RBD", "Karma"],
+      links: [{ label: "GitHub", url: "https://github.com/jackypan-muyan/final-project" }],
+      media: "media/projects/ruin-reclamation.mp4",
+      poster: "media/projects/ruin-reclamation-poster.jpg",
     },
     {
       group: "proc",
