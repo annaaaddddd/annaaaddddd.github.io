@@ -49,7 +49,7 @@ const CONTENT = {
              with four flower species competing on it, in a browser tab. Team
              of three; I built the erosion sim, the weather and cloud shadows,
              and the performance timings.`,
-      tags: ["WebGPU", "WGSL", "TypeScript", "Simulation"],
+      tags: ["WebGPU", "WGSL", "TypeScript", "Simulation", "Compute Shaders"],
       links: [
         { label: "Live demo", url: "https://webgpu-eco.github.io/webgpu-biome-sim/" },
         { label: "GitHub", url: "https://github.com/webgpu-eco/webgpu-biome-sim" },
@@ -127,7 +127,7 @@ const CONTENT = {
              drops its bricks through a rigid-body sim, and gets overgrown,
              all driven by age. Two-person team; I built the structure side,
              weathering and collapse.`,
-      tags: ["Houdini", "HDA", "RBD", "Karma"],
+      tags: ["Houdini", "HDA", "Bullet RBD", "Karma"],
       links: [{ label: "GitHub", url: "https://github.com/jackypan-muyan/final-project" }],
       media: "media/projects/ruin-reclamation.mp4",
       poster: "media/projects/ruin-reclamation-poster.jpg",
