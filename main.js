@@ -86,6 +86,7 @@ const SECTIONS = [
         <div class="pgroup" id="g-${g.id}">
           <h3 class="group-title">${g.title}${arrows}</h3>
           <ul class="carousel">${items.map((p, i) => projectCard(p, i, g.accent)).join('')}</ul>
+          ${items.length > 1 ? '<span class="drag-hint">drag</span>' : ''}
         </div>`;
     }).join(''),
   },
@@ -223,11 +224,19 @@ document.querySelectorAll('.carousel').forEach(car => {
   if (nav) {
     if (car.scrollWidth <= car.clientWidth + 4) {
       nav.remove(); // the whole row fits, nothing to scroll
+      car.closest('.pgroup').querySelector('.drag-hint')?.remove();
     } else {
       nav.querySelector('.prev').addEventListener('click', () => glide(-step));
       nav.querySelector('.next').addEventListener('click', () => glide(step));
     }
   }
+
+  // the "drag" hint fades once this row has been scrolled any way at all
+  const seen = () => car.closest('.pgroup').classList.add('seen');
+  car.addEventListener('pointerdown', seen, { once: true });
+  car.addEventListener('wheel', seen, { once: true, passive: true });
+  car.addEventListener('touchstart', seen, { once: true, passive: true });
+  if (nav) nav.addEventListener('click', seen, { once: true });
 });
 
 // ---------- gifs: still poster until hover (bound after carousel cloning) ----------
